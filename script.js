@@ -347,3 +347,37 @@ themeToggle.addEventListener(
 
     }
 );
+
+/* =========================================
+   BIRTHDAY POPUP
+========================================= */
+
+const birthdayOverlay =
+    document.getElementById("birthdayOverlay");
+
+const birthdayButton =
+    document.getElementById("birthdayButton");
+
+
+birthdayButton.addEventListener(
+    "click",
+    () => {
+
+        birthdayOverlay.classList.add(
+            "hidden"
+        );
+
+        /*
+            Give the popup a moment to
+            disappear before focusing
+            on the thought box.
+        */
+
+        setTimeout(() => {
+
+            thoughtInput.focus();
+
+        }, 350);
+
+    }
+);
