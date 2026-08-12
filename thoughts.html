@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <title>Thought Archive</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            background: #eef3f1;
+
+            color: #293735;
+
+            padding: 40px 20px;
+        }
+
+
+        /* =========================================
+           PASSWORD SCREEN
+        ========================================= */
+
+        #loginScreen {
+            min-height: calc(100vh - 80px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .login-card {
+            width: 100%;
+
+            max-width: 420px;
+
+            background: white;
+
+            padding: 45px 35px;
+
+            border-radius: 24px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 60px rgba(46, 69, 64, 0.10);
+        }
+
+
+        .login-symbol {
+            font-size: 38px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .login-card h1 {
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 38px;
+
+            font-weight: 400;
+
+            margin-bottom: 12px;
+        }
+
+
+        .login-card p {
+            color: #71817e;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        .password-input {
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border: 1px solid #dce6e3;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            font-size: 15px;
+
+            text-align: center;
+        }
+
+
+        .password-input:focus {
+            border-color: #709b91;
+
+            box-shadow:
+                0 0 0 3px rgba(112, 155, 145, .12);
+        }
+
+
+        .login-button {
+            width: 100%;
+
+            margin-top: 12px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background: #709b91;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+
+        .login-button:hover {
+            background: #557e75;
+        }
+
+
+        .login-error {
+            min-height: 20px;
+
+            margin-top: 12px !important;
+
+            margin-bottom: 0 !important;
+
+            color: #a56b6b !important;
+
+            font-size: 12px !important;
+        }
+
+
+        /* =========================================
+           DASHBOARD
+        ========================================= */
+
+        #dashboard {
+            display: none;
+        }
+
+
+        .dashboard {
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+        }
+
+
+        header {
+            margin-bottom: 30px;
+        }
+
+
+        .logo {
+            color: #557e75;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            margin-bottom: 30px;
+        }
+
+
+        .eyebrow {
+            color: #709b91;
+
+            text-transform: uppercase;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+
+            margin-bottom: 10px;
+        }
+
+
+        h1 {
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: clamp(40px, 7vw, 58px);
+
+            font-weight: 400;
+
+            line-height: 1;
+
+            margin-bottom: 15px;
+        }
+
+
+        .description {
+            color: #71817e;
+
+            line-height: 1.7;
+
+            max-width: 650px;
+        }
+
+
+        .toolbar {
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .toolbar input {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 13px 15px;
+
+            border: 1px solid #dce6e3;
+
+            border-radius: 12px;
+
+            background: white;
+
+            outline: none;
+
+            font: inherit;
+        }
+
+
+        .refresh-button {
+            padding: 13px 18px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background: #709b91;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: 600;
+        }
+
+
+        .stats {
+            display: flex;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .stat {
+            flex: 1;
+
+            padding: 18px;
+
+            background: white;
+
+            border: 1px solid #dce6e3;
+
+            border-radius: 16px;
+        }
+
+
+        .stat-number {
+            display: block;
+
+            font-size: 28px;
+
+            font-weight: 600;
+
+            color: #557e75;
+
+            margin-bottom: 5px;
+        }
+
+
+        .stat-label {
+            color: #899996;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .08em;
+        }
+
+
+        #thoughtList {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+
+        .thought {
+            background: white;
+
+            border: 1px solid #dce6e3;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(46, 69, 64, .05);
+        }
+
+
+        .thought-text {
+            color: #3f504c;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+
+            margin-bottom: 15px;
+        }
+
+
+        .thought-meta {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding-top: 12px;
+
+            border-top: 1px solid #edf2f0;
+
+            color: #9aa9a6;
+
+            font-size: 11px;
+        }
+
+
+        .delete-button {
+            border: none;
+
+            background: transparent;
+
+            color: #a56b6b;
+
+            cursor: pointer;
+
+            font-size: 11px;
+        }
+
+
+        .empty {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            background: white;
+
+            border: 1px solid #dce6e3;
+
+            border-radius: 18px;
+
+            color: #899996;
+        }
+
+
+        .empty-icon {
+            font-size: 40px;
+
+            margin-bottom: 15px;
+        }
+
+
+        footer {
+            text-align: center;
+
+            color: #899996;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+
+            margin-top: 25px;
+        }
+
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     PASSWORD SCREEN
+========================================= -->
+
+<section id="loginScreen">
+
+    <div class="login-card">
+
+        <div class="login-symbol">
+            ✦
+        </div>
+
+        <h1>
+            Welcome back
+        </h1>
+
+        <p>
+            This is a private space for viewing
+            the thought archive.
+        </p>
+
+
+        <form id="loginForm">
+
+            <input
+                type="password"
+                id="passwordInput"
+                class="password-input"
+                placeholder="Enter password"
+                autocomplete="off"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+                Enter
+            </button>
+
+        </form>
+
+
+        <p
+            id="loginError"
+            class="login-error"
+        ></p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     DASHBOARD
+========================================= -->
+
+<main
+    id="dashboard"
+    class="dashboard"
+>
+
+    <header>
+
+        <div class="logo">
+            ✦ Thought for a Moment
+        </div>
+
+        <p class="eyebrow">
+            Private dashboard
+        </p>
+
+        <h1>
+            Thought Archive
+        </h1>
+
+        <p class="description">
+            A private space for viewing submitted thoughts.
+        </p>
+
+    </header>
+
+
+    <section class="toolbar">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search thoughts..."
+            autocomplete="off"
+        >
+
+
+        <button
+            class="refresh-button"
+            id="refreshButton"
+        >
+            Refresh
+        </button>
+
+    </section>
+
+
+    <section class="stats">
+
+        <div class="stat">
+
+            <span
+                class="stat-number"
+                id="totalCount"
+            >
+                0
+            </span>
+
+            <span class="stat-label">
+                Total thoughts
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <span
+                class="stat-number"
+                id="visibleCount"
+            >
+                0
+            </span>
+
+            <span class="stat-label">
+                Currently shown
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <section id="thoughtList">
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🌿
+            </div>
+
+            <p>
+                No saved thoughts yet.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        Private dashboard — authorized access only.
+
+    </footer>
+
+</main>
+
+
+
+<script src="thoughts.js"></script>
+
+
+<script>
+
+/* =========================================
+   PASSWORD PROTECTION
+========================================= */
+
+const CORRECT_PASSWORD = "Kpass12!";
+
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const passwordInput =
+    document.getElementById("passwordInput");
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const dashboard =
+    document.getElementById("dashboard");
+
+const loginError =
+    document.getElementById("loginError");
+
+
+loginForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        const password =
+            passwordInput.value;
+
+
+        if (password === CORRECT_PASSWORD) {
+
+            loginScreen.style.display =
+                "none";
+
+            dashboard.style.display =
+                "block";
+
+
+            /*
+                Remove password from the
+                input after successful login.
+            */
+
+            passwordInput.value = "";
+
+
+            /*
+                Tell thoughts.js to load the
+                saved thoughts after login.
+            */
+
+            if (
+                typeof loadThoughts ===
+                "function"
+            ) {
+
+                loadThoughts();
+
+            }
+
+        } else {
+
+            loginError.textContent =
+                "That password isn't quite right. Please try again.";
+
+            passwordInput.value = "";
+
+            passwordInput.focus();
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

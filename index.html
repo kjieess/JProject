@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Thought for a Moment — a safe and private space to pause, reflect, and share what's on your mind."
+    >
+
+    <title>Thought for a Moment</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+    <main class="app">
+
+        <!-- Dark Mode Toggle -->
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+        >
+            <span id="themeIcon">🌙</span>
+        </button>
+
+
+        <!-- Main Card -->
+        <section class="thought-card" id="thoughtCard">
+
+
+            <div class="logo">
+                <span class="logo-symbol"></span>
+                <span>Thought for a Moment</span>
+            </div>
+
+
+            <div class="intro">
+
+                <p class="eyebrow">
+                    A safe space to be yourself
+                </p>
+
+
+                <h1>
+                    Whatever's<br>
+                    <span>on your mind.</span>
+                </h1>
+
+
+                <p class="description">
+                    Take a little moment for yourself.
+                    Write freely, without judgment, pressure,
+                    or expectations. Just let your thoughts be.
+                </p>
+
+            </div>
+
+
+            <!-- Thought Area -->
+            <div class="thought-area">
+
+
+                <label
+                    for="thoughtInput"
+                    class="sr-only"
+                >
+                    Write your thought
+                </label>
+
+
+                <textarea
+                    id="thoughtInput"
+                    placeholder="What's on your mind today?"
+                    maxlength="2000"
+                    autocomplete="off"
+                    spellcheck="true"
+                ></textarea>
+
+
+                <div class="input-footer">
+
+                    <span id="characterCount">
+                        0 / 2000
+                    </span>
+
+
+                    <span class="privacy-note">
+                        Nothing is saved -- Me Promise 🤞
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Sent Button -->
+
+            <button
+                class="release-button"
+                id="releaseButton"
+                type="button"
+            >
+
+                <span>Send it into the moment</span>
+
+                <span class="button-arrow">
+                    →
+                </span>
+
+            </button>
+
+
+            <p class="privacy-text">
+                This is your little space.
+                Your thought stays here while you write
+                and disappears when you send it.
+            </p>
+
+
+        </section>
+
+
+        <!-- Landing / Sent Page -->
+        <section
+            class="release-screen"
+            id="releaseScreen"
+            aria-live="polite"
+            aria-hidden="true"
+        >
+
+
+            <div class="release-animation">
+
+
+                <div
+                    class="paper"
+                    id="paper"
+                >
+
+                    <div class="paper-line"></div>
+
+                    <div class="paper-line short"></div>
+
+                    <div class="paper-line"></div>
+
+                    <div class="paper-line shorter"></div>
+
+                </div>
+
+
+                <div class="trash-can">
+
+                    <div class="trash-lid"></div>
+
+                    <div class="trash-body">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="release-message">
+
+
+                <p class="eyebrow">
+                    A moment for you
+                </p>
+
+
+                <h2>
+                    You made some<br>
+                    space for yourself.
+                </h2>
+
+
+                <p>
+                    Whatever you wrote, you gave yourself
+                    a moment to pause. That's something worth
+                    appreciating.
+                </p>
+
+
+                <button
+                    class="again-button"
+                    id="againButton"
+                    type="button"
+                >
+                    Take another moment
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- Small Footer -->
+        <footer>
+
+            <p>
+                Hi Bebi! What a wonderful day, isn't it?
+                Thanks for taking a little moment for yourself.
+                I'll see you tomorrow — have a great one! ♡
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>
